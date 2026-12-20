@@ -51,17 +51,36 @@
   scroll-padding-top: 96px;
 }
 :root[data-surface='dark'] {
-  --bg: #000;
-  --a: #111113;
-  --b: #1a1a1f;
-  --c: #2a2a2a;
-  --wash: rgb(20 184 166 / 16%);
-  --select: rgb(129 140 248 / 18%);
-  --ink: #fafafa;
-  --muted: #adb1bd;
-  --accent: #14b8a6;
-  --indigo: #818cf8;
+  --bg: #080f1d;
+  --a: #0f1a2e;
+  --b: #16243d;
+  --c: rgba(114, 152, 200, 0.22);
+  --wash: rgba(24, 149, 163, 0.16);
+  --select: rgba(125, 70, 140, 0.24);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #1db5c6;
+  --indigo: #a76bc2;
   color-scheme: dark;
+}
+:root[data-surface='dark'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(125, 70, 140, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(24, 149, 163, 0.14), transparent 38%),
+    linear-gradient(rgba(29, 181, 198, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 181, 198, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+button, .button {
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out, border-color 160ms ease-out;
+}
+button:active, .button:active {
+  transform: scale(0.975);
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .button { transition: none; }
+  button:active, .button:active { transform: none; }
 }
 * {
   box-sizing: border-box;
