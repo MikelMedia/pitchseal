@@ -12,7 +12,7 @@ const enc = encodeURIComponent
 const icon = (n) => `<span class="ms" aria-hidden="true">${n}</span>`
 const action = (name, glyph, attrs = '') =>
   `<button type="button" class="icon" aria-label="${esc(name)}" data-tip="${esc(name)}" ${attrs}>${icon(glyph)}</button>`
-const brand = `<a class="brand" href="/"><img class="brand-mark" src="/assets/pitchseal-mark.png" alt="" width="30" height="30" decoding="async">PitchSeal</a>`
+const brand = `<a class="brand" href="/"><img class="brand-mark" src="/assets/mikel-favicon.svg" alt="" width="30" height="30" decoding="async">Mikel Media</a>`
 const money = (n, c = 'USD') =>
   new Intl.NumberFormat(undefined, {
     style: 'currency',
@@ -25,12 +25,23 @@ const pretty = (s) =>
     .replace(/^./, (c) => c.toUpperCase())
 const safeUrl = (v) => {
   try {
-    const u = new URL(v)
+    const s = String(v ?? '').trim()
+    if (s.startsWith('/') && !s.startsWith('//')) return esc(s)
+    const u = new URL(s)
     return ['https:', 'http:'].includes(u.protocol) ? esc(u.href) : ''
   } catch {
     return ''
   }
 }
+const formatRich = (v) =>
+  esc(v)
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g, (_, label, url) => {
+      const safe = safeUrl(url)
+      return safe
+        ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : label
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 const badge = (s) =>
   `<span class="status" data-status="${esc(String(s).toLowerCase())}">${esc(pretty(s))}</span>`
 const spin = '<span class="ms spin" aria-hidden="true">progress_activity</span>' 
