@@ -662,8 +662,9 @@ pre {
 }
 .cover {
   background:
-    linear-gradient(90deg, rgb(2 18 23 / 58%), transparent 95%), linear-gradient(0deg, rgb(1 20 21 / 85%), transparent 85%),
-    url('/assets/nordstream.webp') center/cover;
+    linear-gradient(90deg, rgb(8 15 29 / 68%), transparent 88%),
+    url('/assets/mikel-cover.svg') center/cover no-repeat;
+  background-color: #080f1d;
   color: white;
   padding: 28px;
   display: flex;

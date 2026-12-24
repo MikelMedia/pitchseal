@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080F1D"/>
+      <stop offset="55%" stop-color="#13213B"/>
+      <stop offset="100%" stop-color="#1B2A4A"/>
+    </linearGradient>
+    <radialGradient id="glow-purple" cx="84%" cy="14%" r="52%">
+      <stop offset="0%" stop-color="#7D468C" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#7D468C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="62%" cy="92%" r="46%">
+      <stop offset="0%" stop-color="#4EBFBF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4EBFBF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#4EBFBF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="520" fill="url(#bg)"/>
+  <rect width="1440" height="520" fill="url(#grid)"/>
+  <rect width="1440" height="520" fill="url(#glow-purple)"/>
+  <rect width="1440" height="520" fill="url(#glow-teal)"/>
+  <!-- Mikel Media signature diagonal brand stripes (right side, keeping left clear for title) -->
+  <g transform="translate(990, 560) rotate(-45)" opacity="0.92">
+    <rect x="0" y="0" width="760" height="24" rx="2" fill="#7D468C"/>
+    <rect x="60" y="54" width="760" height="24" rx="2" fill="#4EBFBF"/>
+    <rect x="120" y="108" width="520" height="24" rx="2" fill="#F2785C"/>
+  </g>
+  <!-- Subtle watermark mark on far right -->
+  <g transform="translate(1150, 48) scale(0.18)" opacity="0.14">
+    <polygon fill="#7D468C" points="1027.58 634.95 739.71 916.12 409.89 555.77 409.89 1398.22 318.3 1398.22 318.3 319.22 743.4 784.26 897.07 634.95 1027.58 634.95"/>
+    <polygon fill="#F2785C" points="1312.78 1398.22 1184.94 1398.22 900.76 1085.89 965.51 1020.8 1312.78 1398.22"/>
+    <polygon fill="#4EBFBF" points="1135.96 634.95 740.71 1015.77 575.64 840.96 508.87 904.04 737.36 1146.28 1267.48 634.95 1135.96 634.95"/>
+  </g>
+</svg>
