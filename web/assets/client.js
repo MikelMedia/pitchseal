@@ -141,13 +141,13 @@ function fixed() {
 }
 function summary() {
   return `<div class="stack">${[
-    ['One-time services', 'one_time_subtotal'],
-    ['Monthly recurring', 'recurring_monthly'],
+    ['Servicios (pago único)', 'one_time_subtotal'],
+    ['Mensual', 'recurring_monthly'],
     ['Subtotal', 'subtotal'],
-    ['Discount', 'discount_amount'],
-    ['Tax', 'tax_amount'],
-    ['Grand total', 'grand_total'],
-    ['Deposit due', 'deposit_due']
+    ['Descuento', 'discount_amount'],
+    ['Impuesto (IVU aparte)', 'tax_amount'],
+    ['Total', 'grand_total'],
+    ['Depósito al firmar', 'deposit_due']
   ]
     .map(
       ([label, k]) =>
@@ -161,8 +161,8 @@ function prices() {
     return x.tier_group
       ? `<button data-tier="${i}" aria-pressed="${x.selected}" ${fixed() ? 'disabled' : ''} class="${x.selected ? 'selected' : ''}">${x.selected ? 'Selected' : 'Select package'}</button>`
       : x.optional
-        ? toggle('opt' + i, 'Include add-on', x.selected)
-        : 'Included'
+        ? toggle('opt' + i, 'Añadir', x.selected)
+        : 'Incluido'
   }
   function qty(x, i) {
     return x.editable_qty
@@ -171,12 +171,12 @@ function prices() {
   }
   const cells = items.map((x, i) => [
     `<b>${esc(x.name)}</b><p>${esc(x.description)}</p>`,
-    total(x.unit_price) + (x.billing_cycle === 'monthly' ? ' / month' : ''),
+    total(x.unit_price) + (x.billing_cycle === 'monthly' ? ' / mes' : ''),
     qty(x, i),
     select(x, i)
   ])
   $('#pricing-body').innerHTML =
-    `<fieldset ${fixed() ? 'disabled' : ''}>${proposal.pricing_mode === 'table' ? table(['Service', 'Rate', 'Quantity', 'Selection'], cells) : `<div class="cards">${cells.map((c) => `<article class="panel stack">${c.map((v) => `<div>${v}</div>`).join('')}</article>`).join('')}</div>`}</fieldset><div class="panel">${summary()}</div>`
+    `<fieldset ${fixed() ? 'disabled' : ''}>${proposal.pricing_mode === 'table' ? table(['Servicio', 'Precio', 'Cantidad', 'Selección'], cells) : `<div class="cards">${cells.map((c) => `<article class="panel stack">${c.map((v) => `<div>${v}</div>`).join('')}</article>`).join('')}</div>`}</fieldset><div class="panel">${summary()}</div>`
   $('#running').textContent = total(proposal.totals.grand_total)
   $('#due').textContent = total(proposal.totals.deposit_due)
 }
@@ -201,7 +201,7 @@ async function changePrice(index, change, tier) {
       items
     })
     Object.assign(proposal, d)
-    announce("Grand total " + total(proposal.totals.grand_total) + ", deposit due " + total(proposal.totals.deposit_due))
+    announce("Total " + total(proposal.totals.grand_total) + ", deposit due " + total(proposal.totals.deposit_due))
   } catch (e) {
     toast(e.message)
   } finally {
@@ -251,7 +251,7 @@ function signing() {
         : '')
     )
   if (fixed()) return `<p>This proposal is ${esc(proposal.status)}.</p>`
-  return `<form class="panel stack" id="sign-form"><input type="hidden" name="signature_type" value="typed">${tabs('Signature method',[['typed','Type','typed-panel'],['drawn','Draw','drawing']],'typed')}${field('signer_name', identity.viewer_name, 'text', 'Full name', true)}${field('signer_title', '', 'text', 'Title or role', true)}${field('signer_email', identity.viewer_email, 'email', 'Email', true)}<div id="typed-panel" role="tabpanel" aria-labelledby="tab-typed"><output class="sig" aria-label="Signature preview" id="ink"></output></div><div id="drawing" role="tabpanel" aria-labelledby="tab-drawn" hidden><canvas class="signature-pad" width="1080" height="280" aria-label="Draw your signature"></canvas><button type="button" id="clear">Clear drawing</button></div>${toggle('accepted_terms', 'He leído y acepto los términos de esta propuesta, el Acuerdo Maestro de Servicios (MSA) y el NDA mutuo de Mikel Media LLC.')}<button class="primary">Accept &amp; sign proposal</button></form>`
+  return `<form class="panel stack" id="sign-form"><input type="hidden" name="signature_type" value="typed">${tabs('Signature method',[['typed','Escribir','typed-panel'],['drawn','Dibujar','drawing']],'typed')}${field('signer_name', identity.viewer_name, 'text', 'Nombre completo', true)}${field('signer_title', '', 'text', 'Título o rol', true)}${field('signer_email', identity.viewer_email, 'email', 'Email', true)}<div id="typed-panel" role="tabpanel" aria-labelledby="tab-typed"><output class="sig" aria-label="Signature preview" id="ink"></output></div><div id="drawing" role="tabpanel" aria-labelledby="tab-drawn" hidden><canvas class="signature-pad" width="1080" height="280" aria-label="Draw your signature"></canvas><button type="button" id="clear">Borrar</button></div>${toggle('accepted_terms', 'He leído y acepto los términos de esta propuesta, el Acuerdo Maestro de Servicios (MSA) y el NDA mutuo de Mikel Media LLC.')}<button class="primary">Aceptar y firmar propuesta</button></form>`
 }
 function bindSign() {
   const f = $('#sign-form')
@@ -355,7 +355,7 @@ function onboarding() {
       booking = safeUrl(proposal.booking_url || agency.booking_url)
     el.innerHTML =
       step === 1
-        ? `<h2>1. Arrange your deposit</h2><p>Deposit due <b>${total(proposal.totals.deposit_due)}</b></p>${paymentUrl ? `<a class="button" href="${paymentUrl}" target="_blank" rel="noopener">Open payment page ${icon('arrow_outward')}</a>` : ''}<p class="rich">${esc(agency.bank_details)}</p><div class="row"><button data-pay="initiated">Payment initiated</button><button data-pay="bank_transfer">Bank transfer</button><button data-pay="later">Pay later</button></div>`
+        ? `<h2>1. Arrange your deposit</h2><p>Depósito al firmar <b>${total(proposal.totals.deposit_due)}</b></p>${paymentUrl ? `<a class="button" href="${paymentUrl}" target="_blank" rel="noopener">Open payment page ${icon('arrow_outward')}</a>` : ''}<p class="rich">${esc(agency.bank_details)}</p><div class="row"><button data-pay="initiated">Payment initiated</button><button data-pay="bank_transfer">Bank transfer</button><button data-pay="later">Pay later</button></div>`
         : step === 2
           ? `<h2>2. Kickoff intake</h2><form class="stack">${field('billing_company', proposal.client_company, 'text', 'Billing company', true)}${field('billing_email', proposal.client_email, 'email', 'Billing email', true)}${field('asset_links', '', 'area', 'Project asset links')}${field('kickoff_notes', '', 'area', 'Primary contact and kickoff notes')}<button class="primary">Submit intake</button></form>`
           : `<h2>3. Book your kickoff</h2><p>Your signed proposal and intake are on file.</p><div class="row">${booking ? `<a class="button primary" href="${booking}" target="_blank" rel="noopener">Book kickoff call</a>` : '<span>Contact your agency to schedule the kickoff.</span>'}<button data-print>${icon('print')} Print signed PDF</button></div>`
@@ -413,17 +413,17 @@ function render() {
   current = null
   since = 0
   const chapters = [
-    ['overview', 'Overview'],
+    ['overview', 'Inicio'],
     ...proposal.sections.map((s, i) => ['chapter-' + i, s.title]),
-    ['pricing', 'Investment'],
-    ['sign', 'Terms & signature']
+    ['pricing', 'Inversión'],
+    ['sign', 'Términos y firma']
   ]
   const links = chapters
     .map(
       ([key, title]) => `<a href="#${key}" class="chapter">${esc(title)}</a>`
     )
     .join('')
-  main.innerHTML = `<header class="clientbar"><div class="row">${brand}<b class="desktop">${esc(proposal.title)}</b></div><div class="row"><div><small>Total</small> <b class="mono" id="running"></b></div><div><small>Deposit</small> <b id="due"></b></div><a class="button primary" href="#sign">${fixed() ? 'View agreement' : 'Review & sign'}</a>${themeButton()}${action('Browse chapters', 'menu', 'data-chapters')}</div></header><div class="clientlayout"><aside class="chapters" aria-label="Proposal chapters">${agency.logo_data_url ? `<img width="96" height="48" class="client-logo" alt="${esc(agency.agency_name)} logo" src="${esc(agency.logo_data_url)}">` : ''}<h3>${esc(agency.agency_name)}</h3>${badge(proposal.status)}<nav aria-label="Primary navigation">${links}</nav><button data-question>${icon('chat')} Ask a question</button></aside><article class="clientdoc"><section class="cover" id="overview" data-key="overview" data-title="Overview"><strong>${esc(agency.agency_name)}</strong><div><h1>${esc(proposal.title)}</h1><div class="meta-items"><span>${esc(proposal.client_company)}</span>${proposal.valid_until ? '<span>Valid until ' + esc(proposal.valid_until) + '</span>' : ''}</div></div></section><p>${esc(proposal.cover_subtitle)}</p>${proposal.sections.map((s, i) => `<section class="${s.kind === 'case_study' ? 'case_study' : ''}" id="chapter-${i}" data-key="${esc(s.id)}" data-title="${esc(s.title)}"><h2>${esc(s.title)}</h2>${narrative(s)}<button data-question="${esc(s.id)}" class="no-print">${icon('chat')} Ask about this chapter</button></section>`).join('')}<section id="pricing" data-key="pricing" data-title="Investment"><h2>Investment <span id="price-status" class="loading-icon"></span></h2><div class="stack" id="pricing-body"></div></section><section id="sign" data-key="sign" data-title="Terms and signature"><h2>${icon('lock')} Terms &amp; signature</h2><div class="rich terms-body">${renderRich(proposal.terms_markdown)}</div><div class="panel stack contract-box"><div class="row between"><div><strong>Acuerdo Maestro de Servicios (MSA) y NDA Mutuo</strong><p class="muted">Revisa el contrato completo de Mikel Media LLC antes de firmar.</p></div><a class="button" href="/assets/contrato-msa-nda.html" target="_blank" rel="noopener noreferrer">Abrir contrato completo ${icon('arrow_outward')}</a></div><details class="contract-drawer"><summary>Ver resumen vinculante del MSA y NDA aquí</summary><ul><li><strong>Vigencia y SOW:</strong> Esta propuesta firmada actúa como Orden de Trabajo (SOW) incorporada al Acuerdo Maestro de Servicios de Mikel Media LLC (validez: 30 días).</li><li><strong>Pagos e IVU:</strong> Los montos en USD no incluyen IVU aplicable. Proyectos/cargos únicos: 50% al firmar y 50% al entregar; mensualidades por adelantado.</li><li><strong>Cuentas, Pauta y Confidencialidad (NDA):</strong> Tus cuentas de Social Media, Meta Business Manager y dominios son siempre de tu propiedad. La pauta se paga directo a la plataforma. Toda auditoría y acceso se maneja bajo confidencialidad mutua (NDA vigente por 2 años).</li><li><strong>Desarrollo Web:</strong> Los proyectos web y hospedaje se ejecutan bajo dirección de Mikel Media LLC en colaboración con partners tecnológicos certificados de Mikel Media.</li><li><strong>Firma Electrónica Híbrida:</strong> Tu firma genera un certificado criptográfico SHA-256 legalmente vinculante (ESIGN/UETA Puerto Rico &amp; USA). En acuerdos recurrentes o proyectos mayores, Mikel Media puede enviar además el paquete MSA/NDA formal vía Documenso.</li></ul></details></div>${signing()}</section></article></div>`
+  main.innerHTML = `<header class="clientbar"><div class="row">${brand}<b class="desktop">${esc(proposal.title)}</b></div><div class="row"><div><small>Total</small> <b class="mono" id="running"></b></div><div><small>Depósito</small> <b id="due"></b></div><a class="button primary" href="#sign">${fixed() ? 'Ver acuerdo' : 'Revisar y firmar'}</a>${themeButton()}${action('Ver capítulos', 'menu', 'data-chapters')}</div></header><div class="clientlayout"><aside class="chapters" aria-label="Proposal chapters">${agency.logo_data_url ? `<img width="96" height="48" class="client-logo" alt="${esc(agency.agency_name)} logo" src="${esc(agency.logo_data_url)}">` : ''}<h3>${esc(agency.agency_name)}</h3>${badge(proposal.status)}<nav aria-label="Primary navigation">${links}</nav><button data-question>${icon('chat')} Hacer una pregunta</button></aside><article class="clientdoc"><section class="cover" id="overview" data-key="overview" data-title="Inicio"><strong>${esc(agency.agency_name)}</strong><div><h1>${esc(proposal.title)}</h1><div class="meta-items"><span>${esc(proposal.client_company)}</span>${proposal.valid_until ? '<span>Válida hasta ' + esc(proposal.valid_until) + '</span>' : ''}</div></div></section><p>${esc(proposal.cover_subtitle)}</p>${proposal.sections.map((s, i) => `<section class="${s.kind === 'case_study' ? 'case_study' : ''}" id="chapter-${i}" data-key="${esc(s.id)}" data-title="${esc(s.title)}"><h2>${esc(s.title)}</h2>${narrative(s)}<button data-question="${esc(s.id)}" class="no-print">${icon('chat')} Preguntar sobre este capítulo</button></section>`).join('')}<section id="pricing" data-key="pricing" data-title="Inversión"><h2>Inversión <span id="price-status" class="loading-icon"></span></h2><div class="stack" id="pricing-body"></div></section><section id="sign" data-key="sign" data-title="Términos y firma"><h2>${icon('lock')} Términos y firma</h2><div class="rich terms-body">${renderRich(proposal.terms_markdown)}</div><div class="panel stack contract-box"><div class="row between"><div><strong>Acuerdo Maestro de Servicios (MSA) y NDA Mutuo</strong><p class="muted">Revisa el contrato completo de Mikel Media LLC antes de firmar.</p></div><a class="button" href="/assets/contrato-msa-nda.html" target="_blank" rel="noopener noreferrer">Abrir contrato completo ${icon('arrow_outward')}</a></div><details class="contract-drawer"><summary>Ver resumen vinculante del MSA y NDA aquí</summary><ul><li><strong>Vigencia y SOW:</strong> Esta propuesta firmada actúa como Orden de Trabajo (SOW) incorporada al Acuerdo Maestro de Servicios de Mikel Media LLC (validez: 30 días).</li><li><strong>Pagos e IVU:</strong> Los montos en USD no incluyen IVU aplicable. Proyectos/cargos únicos: 50% al firmar y 50% al entregar; mensualidades por adelantado.</li><li><strong>Cuentas, Pauta y Confidencialidad (NDA):</strong> Tus cuentas de Social Media, Meta Business Manager y dominios son siempre de tu propiedad. La pauta se paga directo a la plataforma. Toda auditoría y acceso se maneja bajo confidencialidad mutua (NDA vigente por 2 años).</li><li><strong>Desarrollo Web:</strong> Los proyectos web y hospedaje se ejecutan bajo dirección de Mikel Media LLC en colaboración con partners tecnológicos certificados de Mikel Media.</li><li><strong>Firma Electrónica Híbrida:</strong> Tu firma genera un certificado criptográfico SHA-256 legalmente vinculante (ESIGN/UETA Puerto Rico &amp; USA). En acuerdos recurrentes o proyectos mayores, Mikel Media puede enviar además el paquete MSA/NDA formal vía Documenso.</li></ul></details></div>${signing()}</section></article></div>`
   $('[data-chapters]').onclick = () => {
     const d = modal('Proposal chapters', links, true)
     d.addEventListener('click', (e) => {

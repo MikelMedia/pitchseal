@@ -1604,7 +1604,7 @@ button:active:not(:disabled),.button:active { scale: .98 }
 #sign-form,.certificate,#onboard { margin-top: 26px; padding: clamp(18px,3vw,36px) }
 #sign-form .primary { min-height: 48px; font-size: 15px }
 #typed-panel { min-height: 140px; display: grid; align-items: center; background: var(--bg); border-radius: 10px; text-align: center; padding: 16px }
-#ink:empty::before { content: "Your signature"; font-size: 30px; color: var(--muted) }
+#ink:empty::before { content: "Tu firma"; font-size: 30px; color: var(--muted) }
 .signature-pad { border-radius: 12px; margin-block-end: 8px }
 .certificate { background: var(--wash); overflow-wrap: anywhere }
 .certificate img { border-radius: 12px }

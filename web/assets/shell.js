@@ -514,6 +514,8 @@ document.addEventListener('keydown', e => {
     openShortcuts()
   }
 })
+// Only https, local assets and base64 data images; anything else stays as text.
+const IMAGE_LINE = /^!\[([^\]]*)\]\(((?:https:\/\/|\/assets\/|data:image\/(?:png|jpeg|webp|svg\+xml);base64,)[A-Za-z0-9+/=._~%:?&-]+)\)$/
 function chapterMarkup(body) {
   const html = []
   let list = false
@@ -524,6 +526,10 @@ function chapterMarkup(body) {
     list = check
     const format = value => esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     if (check) html.push('<li>' + icon('check') + '<span>' + format(line.slice(6)) + '</span></li>')
+    else if (IMAGE_LINE.test(line.trim())) {
+      const [, alt, url] = line.trim().match(IMAGE_LINE)
+      html.push('<img src="' + esc(url) + '" alt="' + esc(alt) + '" style="display:block;width:100%;max-width:560px;height:auto;border-radius:12px;margin:12px 0">')
+    }
     else if (line.startsWith('## ')) html.push('<h3>' + format(line.slice(3)) + '</h3>')
     else if (line.startsWith('> ')) html.push('<blockquote>' + format(line.slice(2)) + '</blockquote>')
     else if (line.trim()) html.push('<p>' + format(line) + '</p>')
@@ -537,7 +543,7 @@ function narrative(s) {
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)
-  if (/^(## |>|- \[)|\*\*/m.test(s.body)) return chapterMarkup(s.body)
+  if (/^(## |>|- \[|!\[)|\*\*/m.test(s.body)) return chapterMarkup(s.body)
   if (s.kind === 'scope')
     return `<ul class="scope">${lines.map((l) => `<li>${icon('check')}<span>${esc(l.replace(/^[-*]\s*/, ''))}</span></li>`).join('')}</ul>`
   if (s.kind === 'timeline')
